@@ -1,0 +1,27 @@
+# Build output
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.o
+*.obj
+*.exe
+*.pdb
+
+# CUDA intermediates
+*.ptx
+*.cubin
+*.fatbin
+
+# Training checkpoints and logs
+checkpoints/
+*.ckpt
+*.log
+
+# Visual Studio / editors / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
