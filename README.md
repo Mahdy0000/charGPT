@@ -1,7 +1,29 @@
 # Building an LLM in C++
 ## *From First Principles to GPU-Accelerated Chatbot*
 
-A complete implementation of a GPT-style Transformer trained entirely in C++ and CUDA, with no machine learning frameworks.
+**A GPT-2 style transformer written from scratch in C++17 and CUDA. No PyTorch, no TensorFlow, no autograd.**
+
+Every part is hand-written: the matrix operations, multi-head attention, the backward pass, the Adam optimizer and the CUDA kernels that run it all. It trains on the complete works of Shakespeare on a single laptop GPU and generates Shakespeare-style text.
+
+[**Read the guide (PDF)**](LLM_Complete_Guide_Sheet.pdf): every formula and design decision, from what a neural network is to a working chatbot.
+
+<!-- DEMO GIF: record the training-loss clip on the GPU machine (terminal, ~10 s, sped up 8x), save it as docs/training-loss.gif, then delete the placeholder line below and put this here instead: ![training loss](docs/training-loss.gif) -->
+
+> **Demo placeholder:** the training-loss GIF belongs here. Not recorded yet.
+
+## Quickstart
+
+Requirements: Windows with Visual Studio 2022 Build Tools, CUDA Toolkit 12.0 or later, and an NVIDIA GPU. The build targets SM 8.6; change `-arch=sm_86` in `build.bat` to match a different card. The Shakespeare training file is already in `data/input.txt`.
+
+```bat
+git clone https://github.com/Mahdy0000/charGPT.git
+cd charGPT
+.\build.bat
+.\build\llm.exe
+.\build\chat.exe model.bin -t 0.8 -l 400
+```
+
+`llm.exe` runs 5,000 optimizer steps and writes `model.bin`. On an RTX 4080 Laptop GPU that takes roughly 10 to 15 hours. `chat.exe` loads the file and takes prompts.
 
 | Field | Detail |
 |---|---|
@@ -20,7 +42,7 @@ This project implements a Generative Pre-trained Transformer (GPT) language mode
 
 The model is trained on the complete works of Shakespeare and learns to generate text in his style. After 5,000 optimizer steps the generated output contains coherent character names, dialogue formatting, and Elizabethan phrasing.
 
-The companion guide `LLM_Complete_Guide_Sheet.pdf` explains every formula and every design decision in full, starting from what a neural network is and ending with a working chatbot.
+The companion guide, [LLM_Complete_Guide_Sheet.pdf](LLM_Complete_Guide_Sheet.pdf), explains every formula and every design decision in full, starting from what a neural network is and ending with a working chatbot.
 
 
 ## Architecture
@@ -89,16 +111,15 @@ nvcc --version
 
 **An NVIDIA GPU with SM 8.6 or similar.** The `build.bat` compiles for SM 8.6 (RTX 4080 Ampere). Change the `-arch=sm_86` flag to match your hardware if different.
 
-**Shakespeare training data.** Download with:
+**Shakespeare training data.** `data/input.txt` is included in the repo (about 1 MB, the tiny Shakespeare file). To replace it:
 ```
-mkdir data
 curl -o data/input.txt https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
 ```
 
 
-## Building and Running
+## Building and Running in Detail
 
-The project includes a `build.bat` that initializes the MSVC environment, adds CUDA to the PATH, and compiles both executables with full optimization:
+`build.bat` initializes the MSVC environment, adds CUDA to the PATH, and compiles both executables with full optimization:
 
 ```bat
 .\build.bat
@@ -124,7 +145,7 @@ The model saves to `model.bin` automatically when training completes.
 Type `/quit` to exit, `/temp 0.7` to change temperature, `/len 300` to change generation length, and `/sample` to generate from a blank context.
 
 
-## Demo: Real Output From a Small CPU Run
+## Results: Real Output From a Small CPU Run
 
 The repo does not ship a log or output from the full 4080 training run. This section is a real run of the same code at a much smaller size, done on a CPU-only machine (the CUDA kernel calls were replaced by plain C++ loops with the same interface). It is **not** the full 10.7M-parameter model and not trained on the RTX 4080.
 
