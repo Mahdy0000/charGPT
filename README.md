@@ -222,6 +222,11 @@ Kingma and Ba, *Adam: A Method for Stochastic Optimization*, 2014. Derives the o
 Karpathy, *nanoGPT*, GitHub. The reference implementation that informed the model configuration.
 
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ---
+
 *Mahdy*
 
